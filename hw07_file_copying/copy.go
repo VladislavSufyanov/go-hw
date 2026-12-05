@@ -28,7 +28,7 @@ func (pb *progressBar) Write(p []byte) (n int, err error) {
 
 func (pb *progressBar) printProgress() {
 	percent := float64(pb.current) / float64(pb.Total) * 100
-	fmt.Fprintf(os.Stderr, "\rКопирование: %.1f%% (%d / %d байт)\n", percent, pb.current, pb.Total)
+	fmt.Fprintf(os.Stderr, "\rКопирование: %.1f%% (%d / %d байт)", percent, pb.current, pb.Total)
 }
 
 func Copy(fromPath, toPath string, offset, limit int64) error {
@@ -72,5 +72,6 @@ func Copy(fromPath, toPath string, offset, limit int64) error {
 	section := io.NewSectionReader(fromF, offset, limit)
 	progress := io.TeeReader(section, pb)
 	_, err = io.Copy(toF, progress)
+	fmt.Fprintln(os.Stderr)
 	return err
 }
