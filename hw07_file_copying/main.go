@@ -2,6 +2,9 @@ package main
 
 import (
 	"flag"
+	"fmt"
+	"log/slog"
+	"os"
 )
 
 var (
@@ -18,5 +21,14 @@ func init() {
 
 func main() {
 	flag.Parse()
-	// Place your code here.
+	logLevel := slog.LevelInfo
+	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
+		Level: logLevel,
+	}))
+	slog.SetDefault(logger)
+	err := Copy(from, to, offset, limit)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Ошибка: %s", err)
+		os.Exit(1)
+	}
 }
