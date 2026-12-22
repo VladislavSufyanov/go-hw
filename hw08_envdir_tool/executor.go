@@ -23,7 +23,7 @@ func RunCmd(cmd []string, env Environment) (returnCode int, err error) {
 			}
 		}
 	}
-	execCmd.Stderr, execCmd.Stdout = os.Stderr, os.Stdout
+	execCmd.Stderr, execCmd.Stdout, execCmd.Stdin = os.Stderr, os.Stdout, os.Stdin
 	err = execCmd.Run()
 	if err != nil {
 		var exitErr *exec.ExitError
