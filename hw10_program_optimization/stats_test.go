@@ -36,4 +36,16 @@ func TestGetDomainStat(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, DomainStat{}, result)
 	})
+
+	t.Run("empty data", func(t *testing.T) {
+		result, err := GetDomainStat(bytes.NewBufferString(""), "org")
+		require.NoError(t, err)
+		require.Equal(t, DomainStat{}, result)
+	})
+
+	t.Run("corrupt data", func(t *testing.T) {
+		result, err := GetDomainStat(bytes.NewBufferString(`{"Id":1,`), "org")
+		require.Error(t, err)
+		require.Nil(t, result)
+	})
 }
