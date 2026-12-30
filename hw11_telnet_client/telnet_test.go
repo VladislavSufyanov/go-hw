@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"io"
 	"net"
@@ -62,4 +63,15 @@ func TestTelnetClient(t *testing.T) {
 
 		wg.Wait()
 	})
+}
+
+func TestReadAndWrite(t *testing.T) {
+	data := []byte("Hello, world!\n")
+	var buff []byte
+	reader := bytes.NewReader(data)
+	writer := bytes.NewBuffer(buff)
+	err := readAndWrite(bufio.NewReadWriter(bufio.NewReader(reader), bufio.NewWriter(writer)))
+	require.NoError(t, err)
+	resultBytes := writer.Bytes()
+	require.Equal(t, data, resultBytes)
 }
